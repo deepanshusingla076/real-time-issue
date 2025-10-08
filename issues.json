@@ -7,9 +7,15 @@
       "description": "websocket issue",
       "status": "Open",
       "createdBy": "deepanshu",
-      "comments": [],
+      "comments": [
+        {
+          "author": "rohan",
+          "text": "solve",
+          "at": "2025-10-08T04:02:55.892Z"
+        }
+      ],
       "createdAt": "2025-10-08T04:02:25.425Z"
     }
   ],
-  "lastCommitMsg": "Issue #1 created by deepanshu: Backend"
+  "lastCommitMsg": "Issue #1 commented by rohan"
 }
