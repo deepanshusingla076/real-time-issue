@@ -1,0 +1,97 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Real-Time Issue Tracker</title>
+  <style>
+    body { font-family: sans-serif; max-width: 900px; margin: auto; padding: 20px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+    input, button, select { padding: 5px; }
+    form { margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <h1>Real-Time Issue Tracker</h1>
+
+  <form id="newIssueForm">
+    <input name="title" placeholder="Title" required />
+    <input name="description" placeholder="Description" />
+    <input name="createdBy" placeholder="Your name" required />
+    <button type="submit">Add Issue</button>
+  </form>
+
+  <table id="issuesTable">
+    <thead>
+      <tr><th>ID</th><th>Title</th><th>Status</th><th>Created By</th><th>Comments</th><th>Action</th></tr>
+    </thead>
+    <tbody></tbody>
+  </table>
+
+  <script>
+    const ws = new WebSocket((location.protocol === 'https:' ? 'wss' : 'ws') + '://' + location.host);
+    ws.onmessage = () => loadIssues();
+
+    async function loadIssues() {
+      const res = await fetch('/issues');
+      const issues = await res.json();
+      const tbody = document.querySelector('#issuesTable tbody');
+      tbody.innerHTML = '';
+      issues.forEach(issue => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${issue.id}</td>
+          <td>${issue.title}</td>
+          <td>${issue.status}</td>
+          <td>${issue.createdBy}</td>
+          <td>${issue.comments.map(c=>`${c.author}: ${c.text}`).join('<br>') || 'No comments'}</td>
+          <td>
+            <select onchange="updateStatus(${issue.id}, this.value)">
+              <option ${issue.status==='Open'?'selected':''}>Open</option>
+              <option ${issue.status==='In Progress'?'selected':''}>In Progress</option>
+              <option ${issue.status==='Closed'?'selected':''}>Closed</option>
+            </select>
+            <br>
+            <input id="comment-${issue.id}" placeholder="Comment..." />
+            <button onclick="addComment(${issue.id})">Add</button>
+          </td>`;
+        tbody.appendChild(row);
+      });
+    }
+
+    document.getElementById('newIssueForm').onsubmit = async (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      await fetch('/issues', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify(Object.fromEntries(fd))
+      });
+      e.target.reset();
+    };
+
+    async function updateStatus(id, status) {
+      const by = prompt('Your name:') || 'unknown';
+      await fetch(`/issues/${id}`, {
+        method: 'PUT',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ status, by })
+      });
+    }
+
+    async function addComment(id) {
+      const author = prompt('Your name:');
+      const text = document.getElementById(`comment-${id}`).value;
+      if (!author || !text) return alert('Enter name and comment');
+      await fetch(`/issues/${id}/comment`, {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({ author, text })
+      });
+      document.getElementById(`comment-${id}`).value = '';
+    }
+
+    loadIssues();
+  </script>
+</body>
+</html>
