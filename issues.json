@@ -1,0 +1,15 @@
+{
+  "nextId": 2,
+  "issues": [
+    {
+      "id": 1,
+      "title": "Backend",
+      "description": "websocket issue",
+      "status": "Open",
+      "createdBy": "deepanshu",
+      "comments": [],
+      "createdAt": "2025-10-08T04:02:25.425Z"
+    }
+  ],
+  "lastCommitMsg": "Issue #1 created by deepanshu: Backend"
+}
