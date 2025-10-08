@@ -1,5 +1,5 @@
 {
-  "nextId": 2,
+  "nextId": 3,
   "issues": [
     {
       "id": 1,
@@ -15,7 +15,16 @@
         }
       ],
       "createdAt": "2025-10-08T04:02:25.425Z"
+    },
+    {
+      "id": 2,
+      "title": "java",
+      "description": "code",
+      "status": "Open",
+      "createdBy": "deepa",
+      "comments": [],
+      "createdAt": "2025-10-08T04:03:47.791Z"
     }
   ],
-  "lastCommitMsg": "Issue #1 commented by rohan"
+  "lastCommitMsg": "Issue #2 created by deepa: java"
 }
