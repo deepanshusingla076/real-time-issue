@@ -22,9 +22,15 @@
       "description": "code",
       "status": "Open",
       "createdBy": "deepa",
-      "comments": [],
+      "comments": [
+        {
+          "author": "deepanshu",
+          "text": "solve the issue",
+          "at": "2025-10-08T04:04:06.380Z"
+        }
+      ],
       "createdAt": "2025-10-08T04:03:47.791Z"
     }
   ],
-  "lastCommitMsg": "Issue #2 created by deepa: java"
+  "lastCommitMsg": "Issue #2 commented by deepanshu"
 }
